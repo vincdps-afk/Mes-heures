@@ -668,11 +668,11 @@ var fit=function(dur){var pt=clPoints();if(!pt.P.length){map.jumpTo({center:[4.5
 var refresh=function(){if(!ready)return;var f=feats();map.getSource('cl').setData(f.fc);count(f.pt)};
 map.on('load',function(){ready=1;var ab=M.querySelector('.maplibregl-ctrl-attrib');if(ab){ab.classList.remove('maplibregl-compact-show');ab.removeAttribute('open')}var f=feats(),tx=dk?'#f2f4f8':'#1b1f27',ha=dk?'#0e1116':'#ffffff';
 map.addSource('cl',{type:'geojson',data:f.fc,cluster:true,clusterRadius:30,clusterMaxZoom:13,clusterMinPoints:11});map.addSource('me',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
-map.addLayer({id:'cl-c',type:'circle',source:'cl',filter:['has','point_count'],paint:{'circle-color':'#3b6cff','circle-radius':['step',['get','point_count'],18,10,22,30,26],'circle-stroke-width':3,'circle-stroke-color':'#ffffff'}});
-map.addLayer({id:'cl-n',type:'symbol',source:'cl',filter:['has','point_count'],layout:{'text-field':['get','point_count_abbreviated'],'text-font':['Noto Sans Bold'],'text-size':14,'text-allow-overlap':true},paint:{'text-color':'#ffffff'}});
-map.addLayer({id:'cl-p',type:'circle',source:'cl',filter:['!',['has','point_count']],paint:{'circle-color':['case',['==',['get','ap'],1],'#8b93a1','#e5484d'],'circle-radius':11,'circle-stroke-width':3,'circle-stroke-color':'#ffffff'}});
-map.addLayer({id:'cl-d',type:'circle',source:'cl',filter:['!',['has','point_count']],paint:{'circle-color':'#ffffff','circle-radius':3.5}});
-map.addLayer({id:'cl-l',type:'symbol',source:'cl',filter:['!',['has','point_count']],layout:{'text-field':['get','name'],'text-font':['Noto Sans Bold'],'text-size':13,'text-anchor':'top','text-offset':[0,1.1],'text-max-width':9,'text-padding':4},paint:{'text-color':tx,'text-halo-color':ha,'text-halo-width':2}});
+map.addLayer({id:'cl-c',type:'circle',source:'cl',filter:['has','point_count'],paint:{'circle-color':'#3b6cff','circle-radius':['step',['get','point_count'],14,30,17,100,20],'circle-stroke-width':3,'circle-stroke-color':'#ffffff'}});
+map.addLayer({id:'cl-n',type:'symbol',source:'cl',filter:['has','point_count'],layout:{'text-field':['get','point_count_abbreviated'],'text-font':['Noto Sans Bold'],'text-size':12,'text-allow-overlap':true},paint:{'text-color':'#ffffff'}});
+map.addLayer({id:'cl-p',type:'circle',source:'cl',filter:['!',['has','point_count']],paint:{'circle-color':['case',['==',['get','ap'],1],'#8b93a1','#e5484d'],'circle-radius':6,'circle-stroke-width':2,'circle-stroke-color':'#ffffff'}});
+map.addLayer({id:'cl-d',type:'circle',source:'cl',filter:['!',['has','point_count']],paint:{'circle-color':'#ffffff','circle-radius':1.8}});
+map.addLayer({id:'cl-l',type:'symbol',source:'cl',filter:['!',['has','point_count']],layout:{'text-field':['get','name'],'text-font':['Noto Sans Bold'],'text-size':12,'text-anchor':'top','text-offset':[0,.8],'text-max-width':9,'text-padding':4},paint:{'text-color':tx,'text-halo-color':ha,'text-halo-width':2}});
 map.addLayer({id:'me-h',type:'circle',source:'me',paint:{'circle-color':'#3b6cff','circle-opacity':.2,'circle-radius':20}});map.addLayer({id:'me-d',type:'circle',source:'me',paint:{'circle-color':'#3b6cff','circle-radius':7,'circle-stroke-width':3,'circle-stroke-color':'#ffffff'}});
 count(f.pt);
 if(st.auto||st.lat==null)fit(0);else map.jumpTo({center:[st.lng,st.lat],zoom:st.z});
